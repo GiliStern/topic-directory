@@ -4,7 +4,7 @@ Next.js App Router app that loads research topics from Supabase and serves a sea
 
 ## Stack
 
-- Next.js 14 (App Router) + TypeScript
+- Next.js 16 (App Router) + TypeScript
 - Supabase (Postgres) for topic storage
 - Tailwind CSS + `@tailwindcss/typography`
 - `@tanstack/react-virtual` for windowed lists
