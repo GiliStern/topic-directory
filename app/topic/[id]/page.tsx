@@ -12,11 +12,12 @@ import { parseUrls } from "@/lib/utils";
 export const revalidate = 60;
 
 type TopicPageProps = {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 };
 
 export async function generateMetadata({ params }: TopicPageProps): Promise<Metadata> {
-  const topic = await getTopicById(params.id);
+  const { id } = await params;
+  const topic = await getTopicById(id);
   if (!topic) {
     return { title: "Topic not found" };
   }
@@ -29,7 +30,8 @@ export async function generateMetadata({ params }: TopicPageProps): Promise<Meta
 }
 
 export default async function TopicPage({ params }: TopicPageProps) {
-  const topic = await getTopicById(params.id);
+  const { id } = await params;
+  const topic = await getTopicById(id);
   if (!topic) notFound();
 
   const links = parseUrls(topic.links);
